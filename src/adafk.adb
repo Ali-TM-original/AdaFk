@@ -7,6 +7,7 @@ procedure Adafk is
    --  use this package to read the filename from the command line
    use Ada.Command_Line;
    use Ada.Text_IO;
+   InputFile : File_Type;
 
 begin
    if Argument_Count /= 1 then
@@ -17,7 +18,6 @@ begin
 
    declare
       FilePath : constant String := Argument (1);
-      InputFile : File_Type;
    begin
       Open (InputFile, In_File, FilePath);
    exception
@@ -27,8 +27,19 @@ begin
          raise Exceptions.Unable_To_Open_File
            with "Unable to open file: " & FilePath;
    end;
-   --  print test hello below
-   Put_Line ("Hello, Brainfuck interpreter in Ada!");
+
+   loop
+      exit when End_Of_File (InputFile);
+      declare
+         C : Character;
+      begin
+         Get_Immediate (InputFile, C);
+         Put (C);
+      end;
+   end loop;
+   New_Line;
+   Close (InputFile);
+
 exception
    when Error : Exceptions.File_Not_Found =>
       Put_Line ("Error: " & Ada.Exceptions.Exception_Message (Error));
