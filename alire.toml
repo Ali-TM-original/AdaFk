@@ -1,0 +1,11 @@
+name = "adafk"
+description = "BrainFuck implemented in Ada"
+version = "0.1.0-dev"
+
+authors = ["Shahzaib Ali"]
+maintainers = ["Shahzaib Ali <example@example.com>"]
+licenses = "MIT"
+website = ""
+tags = []
+
+executables = ["adafk"]
